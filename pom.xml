@@ -18,6 +18,7 @@
     <modules>
         <module>systempilot-ai-core</module>
         <module>systempilot-diagnosis</module>
+        <module>systempilot-detective</module>
     </modules>
 
     <properties>
