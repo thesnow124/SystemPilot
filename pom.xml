@@ -16,9 +16,9 @@
     <description>SystemPilot parent aggregator</description>
 
     <modules>
-        <module>systempilot-ai-core</module>
-        <module>systempilot-diagnosis</module>
-        <module>systempilot-detective</module>
+        <module>systempilot-sdk</module>
+        <module>systempilot-mall</module>
+        <module>systempilot-test</module>
     </modules>
 
     <properties>
