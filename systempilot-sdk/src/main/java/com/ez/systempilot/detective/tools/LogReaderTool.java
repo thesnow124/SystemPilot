@@ -10,6 +10,7 @@ import java.util.List;
 import java.util.Locale;
 import java.util.Objects;
 import java.util.stream.Collectors;
+import java.nio.file.Paths;
 
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
@@ -32,7 +33,7 @@ public class LogReaderTool {
             @Value("${systempilot.detective.logs.default-max-lines:200}") int defaultMaxLines,
             @Value("${systempilot.detective.logs.max-lines:500}") int maxLinesLimit,
             @Value("${systempilot.detective.logs.max-bytes:262144}") int maxBytes) {
-        this.logPath = Path.of(logPath).toAbsolutePath().normalize();
+        this.logPath = Paths.get(logPath).toAbsolutePath().normalize();
         this.defaultMaxLines = defaultMaxLines;
         this.maxLinesLimit = maxLinesLimit;
         this.maxBytes = maxBytes;
@@ -51,7 +52,7 @@ public class LogReaderTool {
         List<String> keywords = query.keywords();
         List<String> filtered = lines.stream()
                 .filter(line -> filter(line, traceId, keywords))
-                .toList();
+                .collect(Collectors.toList());
         log.info("读取日志: path={}, totalLines={}, filtered={}", logPath, lines.size(), filtered.size());
         if (filtered.isEmpty()) {
             return "No matching log lines for given filters";
@@ -81,7 +82,9 @@ public class LogReaderTool {
         try {
             fileLength = Files.size(path);
         } catch (IOException e) {
-            return List.of("Failed to read log size: " + e.getMessage());
+            List<String> errors = new ArrayList<>();
+            errors.add("Failed to read log size: " + e.getMessage());
+            return errors;
         }
         long toRead = Math.min(maxBytes, fileLength);
         try (RandomAccessFile raf = new RandomAccessFile(path.toFile(), "r")) {
@@ -95,7 +98,9 @@ public class LogReaderTool {
                 result.add(split[i]);
             }
         } catch (IOException e) {
-            return List.of("Failed to read log file: " + e.getMessage());
+            List<String> errors = new ArrayList<>();
+            errors.add("Failed to read log file: " + e.getMessage());
+            return errors;
         }
         return result;
     }

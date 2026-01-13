@@ -54,10 +54,10 @@ public class DiagnosisContextCollector {
                 .filter(e -> allowedPackages.isEmpty()
                         || allowedPackages.stream().anyMatch(p -> e.getClassName().startsWith(p)))
                 .limit(maxDepth)
-                .toList();
+                .collect(Collectors.toList());
 
         List<StackTraceElement> chosen = filtered.isEmpty()
-                ? list.stream().limit(maxDepth).toList()
+                ? list.stream().limit(maxDepth).collect(Collectors.toList())
                 : filtered;
 
         List<String> rendered = new ArrayList<>();
@@ -65,7 +65,7 @@ public class DiagnosisContextCollector {
             StackTraceElement e = chosen.get(i);
             rendered.add("#" + (i + 1) + " " + sanitize(e.toString()));
         }
-        StackTraceElement top = chosen.isEmpty() ? null : chosen.getFirst();
+        StackTraceElement top = chosen.isEmpty() ? null : chosen.get(0);
         return new StackSelection(rendered, top != null ? top.getClassName() : null,
                 top != null ? top.getLineNumber() : null);
     }
@@ -87,14 +87,35 @@ public class DiagnosisContextCollector {
 
     private List<String> parseAllowedPackages(String allowed) {
         if (!StringUtils.hasText(allowed)) {
-            return List.of();
+            return java.util.Collections.emptyList();
         }
         return Arrays.stream(allowed.split(","))
                 .map(String::trim)
                 .filter(StringUtils::hasText)
-                .toList();
+                .collect(Collectors.toList());
     }
 
-    private record StackSelection(List<String> renderedLines, String topClassName, Integer topLineNumber) {
+    private static class StackSelection {
+        private final List<String> renderedLines;
+        private final String topClassName;
+        private final Integer topLineNumber;
+
+        StackSelection(List<String> renderedLines, String topClassName, Integer topLineNumber) {
+            this.renderedLines = renderedLines;
+            this.topClassName = topClassName;
+            this.topLineNumber = topLineNumber;
+        }
+
+        List<String> renderedLines() {
+            return renderedLines;
+        }
+
+        String topClassName() {
+            return topClassName;
+        }
+
+        Integer topLineNumber() {
+            return topLineNumber;
+        }
     }
 }

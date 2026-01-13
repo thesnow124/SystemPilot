@@ -43,7 +43,7 @@ public class QueryDatabaseTool {
         try {
             List<Map<String, Object>> rows = jdbcTemplate.queryForList(sqlToRun);
             log.info("SQL执行完成: rows={}, columns={}", rows.size(),
-                    rows.isEmpty() ? 0 : rows.getFirst().keySet().size());
+                    rows.isEmpty() ? 0 : rows.get(0).keySet().size());
             return rows;
         } catch (DataAccessException e) {
             // 捕获无效表/字段等语法错误，避免抛出到上层影响诊断流程

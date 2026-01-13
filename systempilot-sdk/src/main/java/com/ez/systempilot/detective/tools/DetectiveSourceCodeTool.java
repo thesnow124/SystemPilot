@@ -78,7 +78,7 @@ public class DetectiveSourceCodeTool {
                 .map(String::trim)
                 .filter(StringUtils::hasText)
                 .map(p -> Paths.get(p).toAbsolutePath().normalize())
-                .toList();
+                .collect(java.util.stream.Collectors.toList());
     }
 
     private Path resolveFile(String className) {

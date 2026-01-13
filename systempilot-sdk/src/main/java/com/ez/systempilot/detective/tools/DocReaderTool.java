@@ -50,7 +50,8 @@ public class DocReaderTool {
                 return "Doc too large to read (" + size + " bytes > " + maxBytes + ")";
             }
             List<String> lines = Files.readAllLines(path);
-            return String.join(System.lineSeparator(), lines.stream().limit(maxLines).toList());
+            return String.join(System.lineSeparator(),
+                    lines.stream().limit(maxLines).collect(java.util.stream.Collectors.toList()));
         } catch (IOException e) {
             return "Failed to read doc: " + e.getMessage();
         }

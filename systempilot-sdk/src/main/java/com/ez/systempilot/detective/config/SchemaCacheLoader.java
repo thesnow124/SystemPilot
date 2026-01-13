@@ -1,5 +1,6 @@
 package com.ez.systempilot.detective.config;
 
+import java.sql.Connection;
 import java.sql.DatabaseMetaData;
 import java.sql.ResultSet;
 import java.util.ArrayList;
@@ -30,7 +31,7 @@ public class SchemaCacheLoader implements CommandLineRunner {
 
     @Override
     public void run(String... args) {
-        try (var connection = dataSource.getConnection()) {
+        try (Connection connection = dataSource.getConnection()) {
             DatabaseMetaData metaData = connection.getMetaData();
             ResultSet tables = metaData.getTables(connection.getCatalog(), null, "%", new String[]{"TABLE"});
             List<String> tableDefs = new ArrayList<>();

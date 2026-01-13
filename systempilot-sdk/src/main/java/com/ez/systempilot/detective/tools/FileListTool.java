@@ -28,7 +28,7 @@ public class FileListTool {
                 .map(String::trim)
                 .filter(s -> !s.isEmpty())
                 .map(p -> Paths.get(p).toAbsolutePath().normalize())
-                .toList();
+                .collect(Collectors.toList());
         this.defaultLimit = defaultLimit;
         this.maxLimit = maxLimit;
     }

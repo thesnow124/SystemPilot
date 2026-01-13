@@ -36,7 +36,7 @@ public class CodeSearchTool {
                 .map(String::trim)
                 .filter(s -> !s.isEmpty())
                 .map(p -> Paths.get(p).toAbsolutePath().normalize())
-                .toList();
+                .collect(Collectors.toList());
         this.maxFiles = maxFiles;
         this.maxMatchesPerFile = maxMatchesPerFile;
     }
@@ -93,7 +93,7 @@ public class CodeSearchTool {
                         .filter(p -> p.toString().endsWith(".java"))
                         .filter(p -> includeTests || !p.toString().contains("/test/"))
                         .limit(fileLimit * 2L)
-                        .toList();
+                        .collect(Collectors.toList());
                 results.addAll(collected);
             } catch (IOException e) {
                 log.warn("扫描源码目录失败: {}", root);
