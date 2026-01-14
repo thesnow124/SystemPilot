@@ -6,6 +6,7 @@ import java.util.UUID;
 import com.ez.systempilot.detective.model.InvestigationRequest;
 import com.ez.systempilot.detective.model.InvestigationResult;
 import com.ez.systempilot.detective.service.AiInvestigationService;
+import com.ez.systempilot.mall.service.OrderSimulationService;
 import jakarta.validation.constraints.NotBlank;
 import org.springframework.http.ResponseEntity;
 import org.springframework.validation.annotation.Validated;
@@ -20,13 +21,15 @@ import org.springframework.web.bind.annotation.RestController;
  */
 @RestController
 @RequestMapping("/api/demo")
-@Validated
-public class DemoController {
+    @Validated
+    public class DemoController {
 
     private final AiInvestigationService aiInvestigationService;
+    private final OrderSimulationService orderSimulationService;
 
-    public DemoController(AiInvestigationService aiInvestigationService) {
+    public DemoController(AiInvestigationService aiInvestigationService, OrderSimulationService orderSimulationService) {
         this.aiInvestigationService = aiInvestigationService;
+        this.orderSimulationService = orderSimulationService;
     }
 
     @GetMapping("/ping")
@@ -36,8 +39,8 @@ public class DemoController {
 
     @GetMapping("/boom")
     public void boom() {
-        // 故意抛出异常，交由全局异常处理器触发 AI 诊断
-        throw new IllegalStateException("Demo exception for AI diagnosis");
+        // 构造含多次 SQL 校验的失败用例，便于诊断时调用工具
+        orderSimulationService.simulateCheckoutFailure();
     }
 
     @PostMapping("/ask")

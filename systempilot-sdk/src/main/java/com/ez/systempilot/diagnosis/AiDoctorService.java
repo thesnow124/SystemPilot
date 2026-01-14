@@ -42,7 +42,7 @@ public class AiDoctorService {
 
     public AiDoctorService(ChatLanguageModel chatModel,
             ObjectMapper objectMapper,
-            @Value("${systempilot.ai.system-prompt:你是一个Java系统诊断专家。请先审阅堆栈，再按需读取源码、查询数据库，最后输出JSON诊断结果。字段包含 summary, tech_root_cause, data_evidence, user_friendly, suggestion, raw_stack, code_excerpt。}") String systemPrompt,
+            @Value("${systempilot.ai.system-prompt:你是一个Java系统诊断专家。必须使用可用工具(优先 readSourceCode，再 queryDatabase)，并输出 JSON（仅 JSON，不要多余文本）。字段包含 summary, tech_root_cause, data_evidence, user_friendly, suggestion, raw_stack, code_excerpt。}") String systemPrompt,
             @Value("${systempilot.ai.force-fallback:false}") boolean forceFallback,
             @Value("${spring.ai.openai.api-key:}") String apiKey,
             SourceCodeTool sourceCodeTool,

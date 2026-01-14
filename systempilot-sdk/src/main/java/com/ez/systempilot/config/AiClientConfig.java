@@ -2,6 +2,7 @@ package com.ez.systempilot.config;
 
 import dev.langchain4j.model.chat.ChatLanguageModel;
 import dev.langchain4j.model.openai.OpenAiChatModel;
+import java.util.Locale;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import org.springframework.beans.factory.annotation.Value;
@@ -33,13 +34,21 @@ public class AiClientConfig {
             log.warn("spring.ai.openai.api-key 未配置，调用 AI 将会触发降级逻辑");
         }
         java.time.Duration timeout = pickTimeout(connectionTimeout, readTimeout);
+        String normalizedBaseUrl = normalizeBaseUrl(baseUrl);
+        boolean useStrictTools = allowStrictTools(modelName, normalizedBaseUrl, strictTools);
+        boolean isDeepseek = isDeepseek(modelName, normalizedBaseUrl);
+        if (isDeepseek) {
+            // DeepSeek 强制 tool_choice=required（首次调用），保障函数调用流转
+            return new DeepSeekChatModel(normalizedBaseUrl, apiKey, modelName, temperature, timeout, useStrictTools,
+                    null, 2);
+        }
         return OpenAiChatModel.builder()
-                .baseUrl(baseUrl)
+                .baseUrl(normalizedBaseUrl)
                 .apiKey(apiKey)
                 .modelName(modelName)
                 .temperature(temperature)
                 .timeout(timeout)
-                .strictTools(strictTools)
+                .strictTools(useStrictTools)
                 .build();
     }
 
@@ -80,5 +89,31 @@ public class AiClientConfig {
             log.warn("无法解析超时配置 '{}', 使用默认值", value);
             return null;
         }
+    }
+
+    private String normalizeBaseUrl(String rawBaseUrl) {
+        if (!StringUtils.hasText(rawBaseUrl)) {
+            return "https://api.deepseek.com/v1";
+        }
+        String trimmed = rawBaseUrl.trim();
+        // DeepSeek 的接口要求路径包含 /v1，缺失会导致工具请求 404
+        if (trimmed.contains("deepseek.com") && !trimmed.matches(".*/v1/?$")) {
+            return trimmed.endsWith("/") ? trimmed + "v1" : trimmed + "/v1";
+        }
+        return trimmed;
+    }
+
+    private boolean allowStrictTools(String modelName, String baseUrl, boolean strictTools) {
+        boolean isDeepseek = isDeepseek(modelName, baseUrl);
+        if (isDeepseek && strictTools) {
+            // DeepSeek + strictTools 将强制模型走工具调用，避免闲聊式回答
+            log.info("检测到 DeepSeek 模型，启用 strictTools 强制函数调用");
+        }
+        return strictTools;
+    }
+
+    private boolean isDeepseek(String modelName, String baseUrl) {
+        return (StringUtils.hasText(modelName) && modelName.toLowerCase(Locale.ROOT).contains("deepseek"))
+                || (StringUtils.hasText(baseUrl) && baseUrl.toLowerCase(Locale.ROOT).contains("deepseek"));
     }
 }
