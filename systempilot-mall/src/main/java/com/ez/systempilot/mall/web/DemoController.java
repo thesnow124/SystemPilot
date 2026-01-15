@@ -18,9 +18,7 @@ import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RestController;
 
-/**
- * 极简示例：演示接入 systempilot-sdk 的侦探能力，并通过抛出异常触发诊断能力。
- */
+// 极简示例：演示接入统一故障分析能力，并通过抛出异常触发 AI 诊断
 @RestController
 @RequestMapping("/api/demo")
 @Validated

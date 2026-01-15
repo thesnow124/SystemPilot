@@ -1,9 +1,0 @@
-#NOTE: This is a Maven Resolver internal implementation file, its format can be changed without prior notice.
-#Thu Jan 15 15:00:44 CST 2026
-https\://nexus.imile.com/nexus/content/groups/public/.error=
-https\://nexus.imile.com/nexus/content/groups/public/.lastUpdated=1768460443917
-https\://nexus.imile.com/nexus/content/repositories/releases/.error=
-https\://nexus.imile.com/nexus/content/repositories/releases/.lastUpdated=1768460444024
-https\://nexus.imile.com/nexus/content/repositories/thirdparty/.error=
-https\://nexus.imile.com/nexus/content/repositories/thirdparty/.lastUpdated=1768460443964
-https\://repo.maven.apache.org/maven2/.lastUpdated=1768460444678
