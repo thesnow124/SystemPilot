@@ -1,0 +1,9 @@
+#NOTE: This is a Maven Resolver internal implementation file, its format can be changed without prior notice.
+#Thu Jan 15 14:23:49 CST 2026
+2904c0dccc4838ca18cc533cb94196b8c3887489@default-releases-https\://nexus.imile.com/nexus/content/repositories/releases/.lastUpdated=1768448592961
+@default-central-https\://repo.maven.apache.org/maven2/.lastUpdated=1768448592963
+@default-thirdparty-https\://nexus.imile.com/nexus/content/repositories/thirdparty/.lastUpdated=1768448592959
+https\://nexus.imile.com/nexus/content/groups/public/.lastUpdated=1768458229610
+https\://nexus.imile.com/nexus/content/repositories/releases/.error=Could not transfer artifact org.springframework.boot\:spring-boot-starter-parent\:pom\:3.4.1 from/to releases (https\://nexus.imile.com/nexus/content/repositories/releases/)\: nexus.imile.com
+https\://nexus.imile.com/nexus/content/repositories/thirdparty/.error=Could not transfer artifact org.springframework.boot\:spring-boot-starter-parent\:pom\:3.4.1 from/to thirdparty (https\://nexus.imile.com/nexus/content/repositories/thirdparty/)\: nexus.imile.com
+https\://repo.maven.apache.org/maven2/.error=Could not transfer artifact org.springframework.boot\:spring-boot-starter-parent\:pom\:3.4.1 from/to central (https\://repo.maven.apache.org/maven2)\: repo.maven.apache.org\: nodename nor servname provided, or not known

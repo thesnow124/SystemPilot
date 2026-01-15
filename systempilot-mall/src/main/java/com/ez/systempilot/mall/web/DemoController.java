@@ -3,11 +3,13 @@ package com.ez.systempilot.mall.web;
 import java.util.List;
 import java.util.UUID;
 
-import com.ez.systempilot.detective.model.InvestigationRequest;
-import com.ez.systempilot.detective.model.InvestigationResult;
-import com.ez.systempilot.detective.service.AiInvestigationService;
+import com.ez.systempilot.starter.analysis.AnalysisRequest;
+import com.ez.systempilot.starter.analysis.AnalysisResult;
+import com.ez.systempilot.starter.analysis.AnalysisService;
 import com.ez.systempilot.mall.service.OrderSimulationService;
 import jakarta.validation.constraints.NotBlank;
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
 import org.springframework.http.ResponseEntity;
 import org.springframework.validation.annotation.Validated;
 import org.springframework.web.bind.annotation.GetMapping;
@@ -21,14 +23,16 @@ import org.springframework.web.bind.annotation.RestController;
  */
 @RestController
 @RequestMapping("/api/demo")
-    @Validated
-    public class DemoController {
+@Validated
+public class DemoController {
 
-    private final AiInvestigationService aiInvestigationService;
+    private static final Logger log = LoggerFactory.getLogger(DemoController.class);
+
+    private final AnalysisService analysisService;
     private final OrderSimulationService orderSimulationService;
 
-    public DemoController(AiInvestigationService aiInvestigationService, OrderSimulationService orderSimulationService) {
-        this.aiInvestigationService = aiInvestigationService;
+    public DemoController(AnalysisService analysisService, OrderSimulationService orderSimulationService) {
+        this.analysisService = analysisService;
         this.orderSimulationService = orderSimulationService;
     }
 
@@ -44,11 +48,13 @@ import org.springframework.web.bind.annotation.RestController;
     }
 
     @PostMapping("/ask")
-    public ResponseEntity<InvestigationResult> ask(@RequestBody @Validated AskRequest request) {
+    public ResponseEntity<AnalysisResult> ask(@RequestBody @Validated AskRequest request) {
         String requestId = "demo-" + UUID.randomUUID();
-        InvestigationRequest investigationRequest = new InvestigationRequest(
-                request.question, request.traceId, request.userId, request.hints);
-        InvestigationResult result = aiInvestigationService.investigate(requestId, investigationRequest);
+        AnalysisRequest analysisRequest = new AnalysisRequest(request.question, request.traceId, request.userId,
+                request.hints, null, null, null);
+        log.info("收到问诊请求: requestId={}, question={}, traceId={}, userId={}", requestId, request.question,
+                request.traceId, request.userId);
+        AnalysisResult result = analysisService.analyze(requestId, analysisRequest);
         return ResponseEntity.ok(result);
     }
 

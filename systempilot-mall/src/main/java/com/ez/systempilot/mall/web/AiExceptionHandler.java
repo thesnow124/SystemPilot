@@ -3,10 +3,10 @@ package com.ez.systempilot.mall.web;
 import java.util.HashMap;
 import java.util.Map;
 
-import com.ez.systempilot.diagnosis.AiDiagnosisResult;
-import com.ez.systempilot.diagnosis.AiDoctorService;
-import com.ez.systempilot.diagnosis.DiagnosisContext;
-import com.ez.systempilot.diagnosis.DiagnosisContextCollector;
+import com.ez.systempilot.starter.analysis.AnalysisRequest;
+import com.ez.systempilot.starter.analysis.AnalysisResult;
+import com.ez.systempilot.starter.analysis.AnalysisService;
+import com.ez.systempilot.starter.analysis.StackContextCollector;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import org.springframework.http.HttpStatus;
@@ -22,20 +22,20 @@ public class AiExceptionHandler {
 
     private static final Logger log = LoggerFactory.getLogger(AiExceptionHandler.class);
 
-    private final DiagnosisContextCollector contextCollector;
-    private final AiDoctorService aiDoctorService;
+    private final StackContextCollector contextCollector;
+    private final AnalysisService analysisService;
 
-    public AiExceptionHandler(DiagnosisContextCollector contextCollector, AiDoctorService aiDoctorService) {
+    public AiExceptionHandler(StackContextCollector contextCollector, AnalysisService analysisService) {
         this.contextCollector = contextCollector;
-        this.aiDoctorService = aiDoctorService;
+        this.analysisService = analysisService;
     }
 
     @ExceptionHandler(Exception.class)
     public ResponseEntity<Map<String, Object>> handle(Exception ex) {
-        DiagnosisContext ctx = contextCollector.collect(ex);
-        AiDiagnosisResult diagnosis = aiDoctorService.diagnose(ctx);
-        log.info("AI 诊断完成, summary={}, tech={}", truncate(diagnosis.summary()),
-                truncate(diagnosis.techRootCause()));
+        AnalysisRequest req = contextCollector.collect(ex);
+        AnalysisResult diagnosis = analysisService.analyze("mall-" + System.currentTimeMillis(), req);
+        log.info("AI 诊断完成, summary={}, tech={}", truncate(diagnosis.getSummary()),
+                truncate(diagnosis.getTechRootCause()));
         Map<String, Object> body = new HashMap<>();
         body.put("message", ex.getMessage());
         body.put("aiDiagnosis", diagnosis);

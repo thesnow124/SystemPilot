@@ -33,7 +33,7 @@ public class OrderSimulationService {
     public void simulateCheckoutFailure() {
         Long userId = 1002L; // 余额充足的用户
         Long skuId = 2001L;  // 库存仅 1
-        int quantity = 2;    // 故意超出库存
+        int quantity = 4;    // 故意超出库存
         BigDecimal price = new BigDecimal("120.00");
         String traceId = UUID.randomUUID().toString();
 
@@ -56,8 +56,7 @@ public class OrderSimulationService {
                     + ", traceId=" + traceId);
         }
         if (stock < quantity) {
-            throw new IllegalStateException("库存不足: skuId=" + skuId + ", stock=" + stock + ", need=" + quantity
-                    + ", traceId=" + traceId);
+            throw new IllegalStateException("库存不足, traceId=" + traceId);
         }
 
         int updatedStock = jdbcTemplate.update(

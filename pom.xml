@@ -19,6 +19,7 @@
         <module>systempilot-sdk</module>
         <module>systempilot-mall</module>
         <module>systempilot-test</module>
+        <module>systempilot-starter</module>
     </modules>
 
     <properties>

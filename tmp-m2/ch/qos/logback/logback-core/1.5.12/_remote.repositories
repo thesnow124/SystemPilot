@@ -1,0 +1,4 @@
+#NOTE: This is a Maven Resolver internal implementation file, its format can be changed without prior notice.
+#Thu Jan 15 14:24:22 CST 2026
+logback-core-1.5.12.jar>public=
+logback-core-1.5.12.pom>public=
