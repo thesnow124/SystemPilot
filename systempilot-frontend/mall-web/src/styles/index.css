@@ -1,0 +1,173 @@
+:root {
+  font-family: 'Inter', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  color: #1f1f1f;
+  background: #f5f7fb;
+}
+
+body {
+  margin: 0;
+}
+
+.page {
+  max-width: 1100px;
+  margin: 0 auto;
+  padding: 24px;
+}
+
+.page__header h1 {
+  margin: 0 0 4px;
+}
+
+.page__header p {
+  margin: 0 0 16px;
+  color: #555;
+}
+
+.page__main {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.panel {
+  background: #fff;
+  border: 1px solid #e5e7eb;
+  border-radius: 8px;
+  padding: 16px;
+  box-shadow: 0 2px 4px rgba(0,0,0,0.03);
+}
+
+.panel__placeholder {
+  color: #888;
+  font-size: 14px;
+}
+
+.ask-form .field {
+  display: flex;
+  flex-direction: column;
+  margin-bottom: 12px;
+}
+
+.ask-form label {
+  font-weight: 600;
+  margin-bottom: 4px;
+}
+
+.ask-form textarea {
+  min-height: 96px;
+  padding: 8px;
+}
+
+.ask-form input, .ask-form textarea {
+  border: 1px solid #d6d6d6;
+  border-radius: 6px;
+  font-size: 14px;
+}
+
+.field-group {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+}
+
+.hint-input {
+  display: flex;
+  gap: 8px;
+}
+
+.hint-input input {
+  flex: 1;
+}
+
+.chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 8px;
+}
+
+.chip {
+  background: #eef2ff;
+  color: #4f46e5;
+  padding: 4px 8px;
+  border-radius: 999px;
+  font-size: 12px;
+}
+
+.actions {
+  display: flex;
+  justify-content: flex-end;
+}
+
+button {
+  cursor: pointer;
+  border: none;
+  border-radius: 6px;
+  background: #4f46e5;
+  color: #fff;
+  padding: 8px 16px;
+}
+
+button:disabled {
+  background: #a5b4fc;
+  cursor: not-allowed;
+}
+
+.btn-secondary {
+  background: #0ea5e9;
+  color: #fff;
+  border: none;
+  border-radius: 6px;
+  padding: 8px 16px;
+  cursor: pointer;
+}
+.btn-secondary:hover {
+  background: #0284c7;
+}
+
+.alert {
+  margin-top: 8px;
+  padding: 8px 12px;
+  border-radius: 6px;
+}
+
+.alert--error {
+  background: #fef2f2;
+  color: #b91c1c;
+}
+
+.kv {
+  display: grid;
+  grid-template-columns: 120px 1fr;
+  gap: 8px;
+  margin: 8px 0;
+}
+
+.kv span {
+  color: #666;
+  font-weight: 600;
+}
+
+.evidence .ev-section {
+  margin: 12px 0;
+}
+
+.evidence ul {
+  margin: 8px 0 0;
+  padding-left: 20px;
+}
+
+.code-block {
+  margin-top: 8px;
+  background: #0f172a;
+  color: #e5e7eb;
+  padding: 8px;
+  border-radius: 6px;
+  overflow: auto;
+}
+
+.code-block__title {
+  font-size: 12px;
+  color: #cbd5e1;
+  margin-bottom: 4px;
+}

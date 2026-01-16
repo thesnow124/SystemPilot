@@ -1,0 +1,11 @@
+.btn-secondary {
+  background: #0ea5e9;
+  color: #fff;
+  border: none;
+  border-radius: 6px;
+  padding: 8px 16px;
+  cursor: pointer;
+}
+.btn-secondary:hover {
+  background: #0284c7;
+}

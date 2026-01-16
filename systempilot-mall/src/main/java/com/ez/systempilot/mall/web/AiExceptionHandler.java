@@ -9,6 +9,7 @@ import com.ez.systempilot.starter.analysis.AnalysisService;
 import com.ez.systempilot.starter.analysis.StackContextCollector;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
+import jakarta.servlet.http.HttpServletRequest;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.ExceptionHandler;
@@ -31,7 +32,7 @@ public class AiExceptionHandler {
     }
 
     @ExceptionHandler(Exception.class)
-    public ResponseEntity<Map<String, Object>> handle(Exception ex) {
+    public ResponseEntity<Map<String, Object>> handle(Exception ex, HttpServletRequest request) {
         AnalysisRequest req = contextCollector.collect(ex);
         AnalysisResult diagnosis = analysisService.analyze("mall-" + System.currentTimeMillis(), req);
         log.info("AI 诊断完成, summary={}, tech={}", truncate(diagnosis.getSummary()),
@@ -39,7 +40,11 @@ public class AiExceptionHandler {
         Map<String, Object> body = new HashMap<>();
         body.put("message", ex.getMessage());
         body.put("aiDiagnosis", diagnosis);
-        return ResponseEntity.status(HttpStatus.INTERNAL_SERVER_ERROR).body(body);
+        if (request != null) {
+            body.put("endpoint", request.getRequestURI());
+            body.put("method", request.getMethod());
+        }
+        return ResponseEntity.status(HttpStatus.OK).body(body);
     }
 
     private String truncate(String value) {
